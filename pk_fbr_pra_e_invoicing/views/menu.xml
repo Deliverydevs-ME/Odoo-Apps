@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pakistan_compliance_root"
+              name="Pakistan Compliance"
+              web_icon="pk_fbr_pra_e_invoicing,static/description/icon.png"
+              sequence="90"
+              groups="pk_fbr_pra_e_invoicing.group_pakistan_compliance_user"/>
+
+    <menuitem id="menu_fbr_queue" name="FBR/PRA Queue"
+              parent="menu_pakistan_compliance_root"
+              action="action_fbr_queue" sequence="10"/>
+
+    <menuitem id="menu_fbr_log" name="Submission Logs"
+              parent="menu_pakistan_compliance_root"
+              action="action_fbr_log" sequence="20"/>
+
+    <menuitem id="menu_fbr_sale_type" name="FBR Sale Types"
+              parent="menu_pakistan_compliance_root"
+              action="action_fbr_sale_type" sequence="30"
+              groups="pk_fbr_pra_e_invoicing.group_pakistan_compliance_manager"/>
+
+    <menuitem id="menu_pra_pct_code" name="PRA PCT Codes"
+              parent="menu_pakistan_compliance_root"
+              action="action_pra_pct_code" sequence="40"
+              groups="pk_fbr_pra_e_invoicing.group_pakistan_compliance_manager"/>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_cargo_booking_order" model="ir.sequence">
+        <field name="name">Cargo Booking Order</field>
+        <field name="code">cargo.booking.order</field>
+        <field name="prefix">BO-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_freight_order" model="ir.sequence">
+        <field name="name">Cargo Freight Order</field>
+        <field name="code">cargo.freight.order</field>
+        <field name="prefix">FO-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_rail_job" model="ir.sequence">
+        <field name="name">Cargo Rail Job</field>
+        <field name="code">cargo.rail.job</field>
+        <field name="prefix">RJ-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_road_job" model="ir.sequence">
+        <field name="name">Cargo Road Job</field>
+        <field name="code">cargo.road.job</field>
+        <field name="prefix">TJ-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_yard_job" model="ir.sequence">
+        <field name="name">Cargo Yard Job</field>
+        <field name="code">cargo.yard.job</field>
+        <field name="prefix">YJ-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_cross_stuff_job" model="ir.sequence">
+        <field name="name">Cargo Cross Stuff Job</field>
+        <field name="code">cargo.cross.stuff.job</field>
+        <field name="prefix">CSJ-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_vehicle_request" model="ir.sequence">
+        <field name="name">Cargo Container/Vehicle Request</field>
+        <field name="code">cargo.vehicle.request</field>
+        <field name="prefix">REQ-</field>
+        <field name="padding">3</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_cargo_cross_stuff_performance" model="ir.sequence">
+        <field name="name">Cargo Perform Cross Stuff</field>
+        <field name="code">cargo.cross.stuff.performance</field>
+        <field name="prefix">CS-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

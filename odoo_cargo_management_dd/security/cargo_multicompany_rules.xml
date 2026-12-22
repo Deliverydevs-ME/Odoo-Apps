@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Models with a direct company_id field -->
+    <record id="rule_cargo_booking_order_company" model="ir.rule">
+        <field name="name">Cargo Booking Order: multi-company</field>
+        <field name="model_id" ref="model_cargo_booking_order"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_cost_type_company" model="ir.rule">
+        <field name="name">Cargo Cost Type: multi-company</field>
+        <field name="model_id" ref="model_cargo_cost_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_job_sequence_company" model="ir.rule">
+        <field name="name">Cargo Job Sequence: multi-company</field>
+        <field name="model_id" ref="model_cargo_job_sequence"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_service_type_company" model="ir.rule">
+        <field name="name">Cargo Service Type: multi-company</field>
+        <field name="model_id" ref="model_cargo_service_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_perform_middle_mile_company" model="ir.rule">
+        <field name="name">Cargo Perform Middle Mile: multi-company</field>
+        <field name="model_id" ref="model_cargo_perform_middle_mile"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Models that reach company_id through the Booking Order -->
+    <record id="rule_cargo_freight_order_company" model="ir.rule">
+        <field name="name">Cargo Freight Order: multi-company</field>
+        <field name="model_id" ref="model_cargo_freight_order"/>
+        <field name="domain_force">['|', ('booking_order_id.company_id', '=', False), ('booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_rail_job_company" model="ir.rule">
+        <field name="name">Cargo Rail Job: multi-company</field>
+        <field name="model_id" ref="model_cargo_rail_job"/>
+        <field name="domain_force">['|', ('freight_order_id.booking_order_id.company_id', '=', False), ('freight_order_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_road_job_company" model="ir.rule">
+        <field name="name">Cargo Road Job: multi-company</field>
+        <field name="model_id" ref="model_cargo_road_job"/>
+        <field name="domain_force">['|', ('freight_order_id.booking_order_id.company_id', '=', False), ('freight_order_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_yard_job_company" model="ir.rule">
+        <field name="name">Cargo Yard Job: multi-company</field>
+        <field name="model_id" ref="model_cargo_yard_job"/>
+        <field name="domain_force">['|', ('freight_order_id.booking_order_id.company_id', '=', False), ('freight_order_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_cross_stuff_job_company" model="ir.rule">
+        <field name="name">Cargo Cross Stuff Job: multi-company</field>
+        <field name="model_id" ref="model_cargo_cross_stuff_job"/>
+        <field name="domain_force">['|', ('freight_order_id.booking_order_id.company_id', '=', False), ('freight_order_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_freight_job_line_company" model="ir.rule">
+        <field name="name">Cargo Freight Order Job Line: multi-company</field>
+        <field name="model_id" ref="model_cargo_freight_job_line"/>
+        <field name="domain_force">['|', ('freight_order_id.booking_order_id.company_id', '=', False), ('freight_order_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_container_company" model="ir.rule">
+        <field name="name">Cargo Container: multi-company</field>
+        <field name="model_id" ref="model_cargo_container"/>
+        <field name="domain_force">['|', ('booking_order_id.company_id', '=', False), ('booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_wagon_company" model="ir.rule">
+        <field name="name">Cargo Wagon: multi-company</field>
+        <field name="model_id" ref="model_cargo_wagon"/>
+        <field name="domain_force">['|', ('train_id.company_id', '=', False), ('train_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_cargo_vehicle_request_company" model="ir.rule">
+        <field name="name">Cargo Vehicle Request: multi-company</field>
+        <field name="model_id" ref="model_cargo_vehicle_request"/>
+        <field name="domain_force">['|', ('booking_order_id.company_id', '=', False), ('booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- cargo.job.expense.line has 5 mutually-exclusive polymorphic parent
+         links (only one is ever set per record). Each parent contributes an
+         implication: if this parent is set, its company must be visible.
+         Combined with AND (not OR) so the 4 unset parents fall through as
+         vacuously true and only the one actually-set parent's company check
+         binds; a top-level OR would let any unset parent trivially satisfy
+         the whole rule and defeat the company scoping entirely. -->
+    <record id="rule_cargo_job_expense_line_company" model="ir.rule">
+        <field name="name">Cargo Job Expense Line: multi-company</field>
+        <field name="model_id" ref="model_cargo_job_expense_line"/>
+        <field name="domain_force">['&amp;', '&amp;', '&amp;', '&amp;', '|', ('rail_job_id', '=', False), ('rail_job_id.freight_order_id.booking_order_id.company_id', 'in', company_ids), '|', ('road_job_id', '=', False), ('road_job_id.freight_order_id.booking_order_id.company_id', 'in', company_ids), '|', ('yard_job_id', '=', False), ('yard_job_id.freight_order_id.booking_order_id.company_id', 'in', company_ids), '|', ('train_id', '=', False), ('train_id.company_id', 'in', company_ids), '|', ('performance_id', '=', False), ('performance_id.booking_order_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

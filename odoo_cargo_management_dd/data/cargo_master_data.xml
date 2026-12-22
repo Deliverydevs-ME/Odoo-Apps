@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Transport Modes: authoritative defaults from the source app's own
+         documented setup SQL (README "Apply the setup SQL" block). -->
+    <record id="transport_mode_road" model="cargo.transport.mode">
+        <field name="name">Road (Truck)</field>
+        <field name="mode">road</field>
+    </record>
+    <record id="transport_mode_rail" model="cargo.transport.mode">
+        <field name="name">Rail (Train)</field>
+        <field name="mode">rail</field>
+    </record>
+
+    <!-- Service Types: same 14 records as the source's default SQL, with
+         Gate In / Gate Out left transport-mode-independent (blank) to match
+         resolve_service()'s own special-casing of those two names. -->
+    <record id="service_type_shifting" model="cargo.service.type">
+        <field name="name">Shifting</field>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_gate_out" model="cargo.service.type">
+        <field name="name">Gate Out</field>
+        <field name="job_type">yard</field>
+    </record>
+    <record id="service_type_gate_in" model="cargo.service.type">
+        <field name="name">Gate In</field>
+        <field name="job_type">yard</field>
+    </record>
+    <record id="service_type_long_haul" model="cargo.service.type">
+        <field name="name">Long Haul</field>
+        <field name="transport_mode_id" ref="transport_mode_road"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_empty_pickup_rail" model="cargo.service.type">
+        <field name="name">Empty Pickup</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_first_mile" model="cargo.service.type">
+        <field name="name">First Mile</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_cross_stuff_road" model="cargo.service.type">
+        <field name="name">Cross Stuff</field>
+        <field name="transport_mode_id" ref="transport_mode_road"/>
+        <field name="job_type">cross_stuff</field>
+    </record>
+    <record id="service_type_cross_stuff_rail" model="cargo.service.type">
+        <field name="name">Cross Stuff</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">cross_stuff</field>
+    </record>
+    <record id="service_type_empty_return_road" model="cargo.service.type">
+        <field name="name">Empty Return</field>
+        <field name="transport_mode_id" ref="transport_mode_road"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_empty_return_rail" model="cargo.service.type">
+        <field name="name">Empty Return</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_short_haul" model="cargo.service.type">
+        <field name="name">Short Haul</field>
+        <field name="transport_mode_id" ref="transport_mode_road"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_empty_pickup_road" model="cargo.service.type">
+        <field name="name">Empty Pickup</field>
+        <field name="transport_mode_id" ref="transport_mode_road"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_last_mile" model="cargo.service.type">
+        <field name="name">Last Mile</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">road</field>
+    </record>
+    <record id="service_type_middle_mile" model="cargo.service.type">
+        <field name="name">Middle Mile</field>
+        <field name="transport_mode_id" ref="transport_mode_rail"/>
+        <field name="job_type">rail</field>
+    </record>
+
+    <!-- Commodities: cargo.commodity is a real model (Selection-typed name
+         field), not a bare Selection field. Records must exist to be
+         selectable at all. Seed all 5 values. -->
+    <record id="commodity_bulk_goods" model="cargo.commodity">
+        <field name="name">bulk_goods</field>
+    </record>
+    <record id="commodity_manufactured" model="cargo.commodity">
+        <field name="name">manufactured</field>
+    </record>
+    <record id="commodity_consumer_goods" model="cargo.commodity">
+        <field name="name">consumer_goods</field>
+    </record>
+    <record id="commodity_non_perishable_food" model="cargo.commodity">
+        <field name="name">non_perishable_food</field>
+    </record>
+    <record id="commodity_industrial" model="cargo.commodity">
+        <field name="name">industrial</field>
+    </record>
+
+    <!-- Wagon Types: same 7 records as the source's default SQL. -->
+    <record id="wagon_type_zbfc_s" model="cargo.wagon.type">
+        <field name="name">ZBFC (S)</field>
+        <field name="kind">small</field>
+        <field name="size">40</field>
+        <field name="max_weight_ton">60</field>
+        <field name="max_count">2</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_bkf" model="cargo.wagon.type">
+        <field name="name">BKF</field>
+        <field name="kind">large</field>
+        <field name="size">60</field>
+        <field name="max_weight_ton">0</field>
+        <field name="max_count">3</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_bfc" model="cargo.wagon.type">
+        <field name="name">BFC</field>
+        <field name="kind">large</field>
+        <field name="size">60</field>
+        <field name="max_weight_ton">0</field>
+        <field name="max_count">3</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_kf" model="cargo.wagon.type">
+        <field name="name">KF</field>
+        <field name="kind">conventional</field>
+        <field name="size">20</field>
+        <field name="max_weight_ton">0</field>
+        <field name="max_count">0</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_kk" model="cargo.wagon.type">
+        <field name="name">KK</field>
+        <field name="kind">conventional</field>
+        <field name="size">20</field>
+        <field name="max_weight_ton">0</field>
+        <field name="max_count">0</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_zrrv" model="cargo.wagon.type">
+        <field name="name">ZRRV</field>
+        <field name="kind">large</field>
+        <field name="size">40</field>
+        <field name="max_weight_ton">0</field>
+        <field name="max_count">0</field>
+        <field name="state">empty</field>
+    </record>
+    <record id="wagon_type_zbfc" model="cargo.wagon.type">
+        <field name="name">ZBFC</field>
+        <field name="kind">large</field>
+        <field name="size">60</field>
+        <field name="max_weight_ton">60</field>
+        <field name="max_count">3</field>
+        <field name="state">empty</field>
+    </record>
+
+    <!-- Container Types: not in the source's own fixture, but standard ISO
+         668 20ft/40ft General Purpose specs apply to any installation
+         (unlike Shipping Lines or Cost Types, which are real,
+         installation-specific business data this module can't safely
+         invent). -->
+    <record id="container_type_20gp" model="cargo.container.type">
+        <field name="name">20ft Standard (20GP)</field>
+        <field name="size">20</field>
+        <field name="length_m">6.06</field>
+        <field name="width_m">2.44</field>
+        <field name="height_m">2.59</field>
+        <field name="capacity_m3">33</field>
+        <field name="tare_weight_kg">2200</field>
+        <field name="max_cargo_weight_kg">28280</field>
+    </record>
+    <record id="container_type_40gp" model="cargo.container.type">
+        <field name="name">40ft Standard (40GP)</field>
+        <field name="size">40</field>
+        <field name="length_m">12.19</field>
+        <field name="width_m">2.44</field>
+        <field name="height_m">2.59</field>
+        <field name="capacity_m3">67</field>
+        <field name="tare_weight_kg">3800</field>
+        <field name="max_cargo_weight_kg">28660</field>
+    </record>
+
+</odoo>

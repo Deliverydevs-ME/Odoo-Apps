@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cargo_booking_order_list" model="ir.ui.view">
+        <field name="name">cargo.booking.order.list</field>
+        <field name="model">cargo.booking.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="sales_order_date"/>
+                <field name="customer_id"/>
+                <field name="sales_order_type"/>
+                <field name="transport_mode_id"/>
+                <field name="state" decoration-success="state == 'confirmed'" decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cargo_booking_order_form" model="ir.ui.view">
+        <field name="name">cargo.booking.order.form</field>
+        <field name="model">cargo.booking.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state == 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sales_order_date"/>
+                            <field name="sales_order_type"/>
+                            <field name="transport_mode_id"/>
+                            <field name="customer_id"/>
+                            <field name="cargo_owner_id"/>
+                            <field name="bill_to_id"/>
+                            <field name="sales_person_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="delivery_date"/>
+                            <field name="demurrage_date"/>
+                            <field name="bill_of_landing_number"/>
+                            <field name="shipping_line_id"/>
+                            <field name="commodity_id"/>
+                            <field name="cargo_billing_version"/>
+                            <field name="total"/>
+                            <field name="sale_order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cargo Details">
+                            <field name="cargo_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="size"/>
+                                    <field name="avg_weight"/>
+                                    <field name="bag_qty"/>
+                                    <field name="bag_weight"/>
+                                    <field name="rate_type_id"/>
+                                    <field name="rate"/>
+                                    <field name="qty"/>
+                                    <field name="amount"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Services">
+                            <field name="service_line_ids">
+                                <list editable="bottom">
+                                    <field name="service_type_id"/>
+                                    <field name="applicable"/>
+                                </list>
+                            </field>
+                            <separator string="Miscellaneous Services"/>
+                            <field name="misc_service_line_ids">
+                                <list editable="bottom">
+                                    <field name="service_type_id"/>
+                                    <field name="applicable"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Journey / Locations">
+                            <group string="First / Last Mile">
+                                <field name="fm_pickup_location_id"/>
+                                <field name="fm_dropoff_location_id"/>
+                                <field name="lm_pickup_location_id"/>
+                                <field name="lm_dropoff_location_id"/>
+                            </group>
+                            <group string="Middle Mile (Rail)">
+                                <field name="mm_loading_station_id"/>
+                                <field name="mm_offloading_station_id"/>
+                            </group>
+                            <group string="Long / Short Haul (Road)">
+                                <field name="long_haul_pickup_location_id"/>
+                                <field name="long_haul_dropoff_location_id"/>
+                                <field name="short_haul_pickup_location_id"/>
+                                <field name="short_haul_dropoff_location_id"/>
+                            </group>
+                            <group string="Empty Container Movements">
+                                <field name="empty_pickup_location_id"/>
+                                <field name="empty_pickup_dropoff_location_id"/>
+                                <field name="empty_return_pickup_location_id"/>
+                                <field name="empty_return_dropoff_location_id"/>
+                            </group>
+                            <group string="Generic">
+                                <field name="pickup_location_id"/>
+                                <field name="dropoff_location_id"/>
+                                <field name="location_of_cross_stuff_id"/>
+                            </group>
+                        </page>
+                        <page string="Freight Orders" invisible="not freight_order_ids">
+                            <field name="freight_order_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="container_number"/>
+                                    <field name="status"/>
+                                    <field name="weight"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cargo_booking_order" model="ir.actions.act_window">
+        <field name="name">Booking Orders</field>
+        <field name="res_model">cargo.booking.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_cargo_freight_order_list" model="ir.ui.view">
+        <field name="name">cargo.freight.order.list</field>
+        <field name="model">cargo.freight.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="booking_order_id"/>
+                <field name="container_number"/>
+                <field name="status"/>
+                <field name="weight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cargo_freight_order_form" model="ir.ui.view">
+        <field name="name">cargo.freight.order.form</field>
+        <field name="model">cargo.freight.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="booking_order_id" readonly="1"/>
+                            <field name="client_id"/>
+                            <field name="weight"/>
+                            <field name="size"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="container_number"/>
+                            <field name="container_type_id"/>
+                            <field name="seal_number"/>
+                            <field name="documents_received"/>
+                            <field name="bounded"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Jobs">
+                            <field name="job_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="service_type_id"/>
+                                    <field name="status"/>
+                                    <field name="start_location_id"/>
+                                    <field name="end_location_id"/>
+                                    <field name="job_reference"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cargo_freight_order" model="ir.actions.act_window">
+        <field name="name">Freight Orders</field>
+        <field name="res_model">cargo.freight.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

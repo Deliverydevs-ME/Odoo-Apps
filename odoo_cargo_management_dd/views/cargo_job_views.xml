@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rail Job -->
+    <record id="view_cargo_rail_job_list" model="ir.ui.view">
+        <field name="name">cargo.rail.job.list</field>
+        <field name="model">cargo.rail.job</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="freight_order_id"/>
+                <field name="job_type_id"/>
+                <field name="status"/>
+                <field name="train_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_rail_job_form" model="ir.ui.view">
+        <field name="name">cargo.rail.job.form</field>
+        <field name="model">cargo.rail.job</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="freight_order_id"/>
+                            <field name="job_type_id"/>
+                            <field name="status"/>
+                            <field name="client_id"/>
+                        </group>
+                        <group>
+                            <field name="job_start_location_id"/>
+                            <field name="job_end_location_id"/>
+                            <field name="container_id"/>
+                            <field name="train_id"/>
+                            <field name="train_arrival_datetime"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_rail_job" model="ir.actions.act_window">
+        <field name="name">Rail Jobs</field>
+        <field name="res_model">cargo.rail.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Road Job -->
+    <record id="view_cargo_road_job_list" model="ir.ui.view">
+        <field name="name">cargo.road.job.list</field>
+        <field name="model">cargo.road.job</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="freight_order_id"/>
+                <field name="status"/>
+                <field name="vehicle_number"/>
+                <field name="vehicle_supplier_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_road_job_form" model="ir.ui.view">
+        <field name="name">cargo.road.job.form</field>
+        <field name="model">cargo.road.job</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="freight_order_id"/>
+                            <field name="job_type_id"/>
+                            <field name="status"/>
+                            <field name="client_id"/>
+                            <field name="container_id"/>
+                        </group>
+                        <group>
+                            <field name="driver_name"/>
+                            <field name="vehicle_number"/>
+                            <field name="vehicle_supplier_id"/>
+                            <field name="is_double_20"/>
+                            <field name="container_link_id"/>
+                        </group>
+                    </group>
+                    <group string="Timestamps">
+                        <group>
+                            <field name="pickup_arrival"/>
+                            <field name="pickup_departure"/>
+                        </group>
+                        <group>
+                            <field name="dropoff_arrival"/>
+                            <field name="dropoff_completed"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Expenses">
+                            <field name="expense_line_ids">
+                                <list editable="bottom">
+                                    <field name="cost_type_id"/>
+                                    <field name="supplier_id"/>
+                                    <field name="amount"/>
+                                    <field name="remarks"/>
+                                    <field name="container_id"/>
+                                    <field name="invoiced"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_road_job" model="ir.actions.act_window">
+        <field name="name">Road Jobs</field>
+        <field name="res_model">cargo.road.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Yard Job -->
+    <record id="view_cargo_yard_job_list" model="ir.ui.view">
+        <field name="name">cargo.yard.job.list</field>
+        <field name="model">cargo.yard.job</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="freight_order_id"/>
+                <field name="job_type_id"/>
+                <field name="status"/>
+                <field name="gate_in"/>
+                <field name="gate_out"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_yard_job_form" model="ir.ui.view">
+        <field name="name">cargo.yard.job.form</field>
+        <field name="model">cargo.yard.job</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="freight_order_id"/>
+                            <field name="job_type_id"/>
+                            <field name="status"/>
+                            <field name="client_id"/>
+                            <field name="container_id"/>
+                        </group>
+                        <group>
+                            <field name="job_start_location_id"/>
+                            <field name="job_end_location_id"/>
+                            <field name="gate_in"/>
+                            <field name="gate_out"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Expenses">
+                            <field name="expense_line_ids">
+                                <list editable="bottom">
+                                    <field name="cost_type_id"/>
+                                    <field name="supplier_id"/>
+                                    <field name="amount"/>
+                                    <field name="remarks"/>
+                                    <field name="container_id"/>
+                                    <field name="invoiced"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_yard_job" model="ir.actions.act_window">
+        <field name="name">Yard Jobs</field>
+        <field name="res_model">cargo.yard.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Cross Stuff Job -->
+    <record id="view_cargo_cross_stuff_job_list" model="ir.ui.view">
+        <field name="name">cargo.cross.stuff.job.list</field>
+        <field name="model">cargo.cross.stuff.job</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="freight_order_id"/>
+                <field name="status"/>
+                <field name="performance_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_cross_stuff_job_form" model="ir.ui.view">
+        <field name="name">cargo.cross.stuff.job.form</field>
+        <field name="model">cargo.cross.stuff.job</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="freight_order_id"/>
+                            <field name="job_type_id"/>
+                            <field name="status"/>
+                            <field name="client_id"/>
+                        </group>
+                        <group>
+                            <field name="container_id"/>
+                            <field name="cross_stuff_location_id"/>
+                            <field name="performance_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_cross_stuff_job" model="ir.actions.act_window">
+        <field name="name">Cross Stuff Jobs</field>
+        <field name="res_model">cargo.cross.stuff.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

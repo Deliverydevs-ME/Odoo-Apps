@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Transport Mode -->
+    <record id="view_cargo_transport_mode_list" model="ir.ui.view">
+        <field name="name">cargo.transport.mode.list</field>
+        <field name="model">cargo.transport.mode</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="mode"/></list>
+        </field>
+    </record>
+    <record id="action_cargo_transport_mode" model="ir.actions.act_window">
+        <field name="name">Transport Modes</field>
+        <field name="res_model">cargo.transport.mode</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Container Type -->
+    <record id="view_cargo_container_type_list" model="ir.ui.view">
+        <field name="name">cargo.container.type.list</field>
+        <field name="model">cargo.container.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="size"/>
+                <field name="max_cargo_weight_kg"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_container_type_form" model="ir.ui.view">
+        <field name="name">cargo.container.type.form</field>
+        <field name="model">cargo.container.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="size"/>
+                        <field name="length_m"/>
+                        <field name="width_m"/>
+                        <field name="height_m"/>
+                        <field name="capacity_m3"/>
+                        <field name="tare_weight_kg"/>
+                        <field name="max_cargo_weight_kg"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_container_type" model="ir.actions.act_window">
+        <field name="name">Container Types</field>
+        <field name="res_model">cargo.container.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Shipping Line -->
+    <record id="view_cargo_shipping_line_list" model="ir.ui.view">
+        <field name="name">cargo.shipping.line.list</field>
+        <field name="model">cargo.shipping.line</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/></list>
+        </field>
+    </record>
+    <record id="action_cargo_shipping_line" model="ir.actions.act_window">
+        <field name="name">Shipping Lines</field>
+        <field name="res_model">cargo.shipping.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Commodity -->
+    <record id="view_cargo_commodity_list" model="ir.ui.view">
+        <field name="name">cargo.commodity.list</field>
+        <field name="model">cargo.commodity</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/></list>
+        </field>
+    </record>
+    <record id="action_cargo_commodity" model="ir.actions.act_window">
+        <field name="name">Commodities</field>
+        <field name="res_model">cargo.commodity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Cost Type -->
+    <record id="view_cargo_cost_type_list" model="ir.ui.view">
+        <field name="name">cargo.cost.type.list</field>
+        <field name="model">cargo.cost.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="job_mode"/>
+                <field name="cost"/>
+                <field name="product_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_cost_type_form" model="ir.ui.view">
+        <field name="name">cargo.cost.type.form</field>
+        <field name="model">cargo.cost.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="job_mode"/>
+                        <field name="fixed"/>
+                        <field name="product_id"/>
+                        <field name="cost"/>
+                        <field name="movement_type"/>
+                        <field name="location_id"/>
+                        <field name="company_id"/>
+                        <field name="supplier_id"/>
+                        <field name="is_rail_freight"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_cost_type" model="ir.actions.act_window">
+        <field name="name">Cost Types</field>
+        <field name="res_model">cargo.cost.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Service Type -->
+    <record id="view_cargo_service_type_list" model="ir.ui.view">
+        <field name="name">cargo.service.type.list</field>
+        <field name="model">cargo.service.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="transport_mode_id"/>
+                <field name="job_type"/>
+                <field name="applicable"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_service_type_form" model="ir.ui.view">
+        <field name="name">cargo.service.type.form</field>
+        <field name="model">cargo.service.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="transport_mode_id"/>
+                        <field name="job_type"/>
+                        <field name="applicable"/>
+                        <field name="miscellaneous"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_service_type" model="ir.actions.act_window">
+        <field name="name">Service Types</field>
+        <field name="res_model">cargo.service.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Job Sequence -->
+    <record id="view_cargo_job_sequence_list" model="ir.ui.view">
+        <field name="name">cargo.job.sequence.list</field>
+        <field name="model">cargo.job.sequence</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="transport_mode_id"/>
+                <field name="sales_order_type"/>
+                <field name="service_type_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cargo_job_sequence" model="ir.actions.act_window">
+        <field name="name">Job Sequences</field>
+        <field name="res_model">cargo.job.sequence</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Wagon Type -->
+    <record id="view_cargo_wagon_type_list" model="ir.ui.view">
+        <field name="name">cargo.wagon.type.list</field>
+        <field name="model">cargo.wagon.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="size"/>
+                <field name="max_weight_ton"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cargo_wagon_type" model="ir.actions.act_window">
+        <field name="name">Wagon Types</field>
+        <field name="res_model">cargo.wagon.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Wagon -->
+    <record id="view_cargo_wagon_list" model="ir.ui.view">
+        <field name="name">cargo.wagon.list</field>
+        <field name="model">cargo.wagon</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="wagon_type_id"/>
+                <field name="train_id"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cargo_wagon" model="ir.actions.act_window">
+        <field name="name">Wagons</field>
+        <field name="res_model">cargo.wagon</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Container -->
+    <record id="view_cargo_container_list" model="ir.ui.view">
+        <field name="name">cargo.container.list</field>
+        <field name="model">cargo.container</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="container_number"/>
+                <field name="container_type_id"/>
+                <field name="status"/>
+                <field name="state"/>
+                <field name="freight_order_id"/>
+                <field name="booking_order_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cargo_container" model="ir.actions.act_window">
+        <field name="name">Containers</field>
+        <field name="res_model">cargo.container</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

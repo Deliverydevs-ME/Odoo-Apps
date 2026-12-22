@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cargo_root" name="Cargo Management" sequence="85"
+              web_icon="odoo_cargo_management_dd,static/description/icon.png"
+              groups="group_cargo_user"/>
+
+    <menuitem id="menu_cargo_operations" name="Operations" parent="menu_cargo_root" sequence="10"/>
+    <menuitem id="menu_cargo_booking_order" name="Booking Orders" parent="menu_cargo_operations"
+              action="action_cargo_booking_order" sequence="10"/>
+    <menuitem id="menu_cargo_freight_order" name="Freight Orders" parent="menu_cargo_operations"
+              action="action_cargo_freight_order" sequence="20"/>
+    <menuitem id="menu_cargo_vehicle_request" name="Container/Vehicle Requests" parent="menu_cargo_operations"
+              action="action_cargo_vehicle_request" sequence="30"/>
+
+    <menuitem id="menu_cargo_jobs" name="Jobs" parent="menu_cargo_root" sequence="20"/>
+    <menuitem id="menu_cargo_rail_job" name="Rail Jobs" parent="menu_cargo_jobs"
+              action="action_cargo_rail_job" sequence="10"/>
+    <menuitem id="menu_cargo_road_job" name="Road Jobs" parent="menu_cargo_jobs"
+              action="action_cargo_road_job" sequence="20"/>
+    <menuitem id="menu_cargo_yard_job" name="Yard Jobs" parent="menu_cargo_jobs"
+              action="action_cargo_yard_job" sequence="30"/>
+    <menuitem id="menu_cargo_cross_stuff_job" name="Cross Stuff Jobs" parent="menu_cargo_jobs"
+              action="action_cargo_cross_stuff_job" sequence="40"/>
+    <menuitem id="menu_cargo_perform_middle_mile" name="Trains (Middle Mile)" parent="menu_cargo_jobs"
+              action="action_cargo_perform_middle_mile" sequence="50"/>
+    <menuitem id="menu_cargo_cross_stuff_performance" name="Perform Cross Stuff" parent="menu_cargo_jobs"
+              action="action_cargo_cross_stuff_performance" sequence="60"/>
+
+    <menuitem id="menu_cargo_fleet" name="Containers &amp; Wagons" parent="menu_cargo_root" sequence="30"/>
+    <menuitem id="menu_cargo_container" name="Containers" parent="menu_cargo_fleet"
+              action="action_cargo_container" sequence="10"/>
+    <menuitem id="menu_cargo_wagon" name="Wagons" parent="menu_cargo_fleet"
+              action="action_cargo_wagon" sequence="20"/>
+    <menuitem id="menu_cargo_wagon_type" name="Wagon Types" parent="menu_cargo_fleet"
+              action="action_cargo_wagon_type" sequence="30"
+              groups="group_cargo_manager"/>
+
+    <menuitem id="menu_cargo_configuration" name="Configuration" parent="menu_cargo_root" sequence="90"
+              groups="group_cargo_manager"/>
+    <menuitem id="menu_cargo_service_type" name="Service Types" parent="menu_cargo_configuration"
+              action="action_cargo_service_type" sequence="10"/>
+    <menuitem id="menu_cargo_job_sequence" name="Job Sequences" parent="menu_cargo_configuration"
+              action="action_cargo_job_sequence" sequence="20"/>
+    <menuitem id="menu_cargo_transport_mode" name="Transport Modes" parent="menu_cargo_configuration"
+              action="action_cargo_transport_mode" sequence="30"/>
+    <menuitem id="menu_cargo_container_type" name="Container Types" parent="menu_cargo_configuration"
+              action="action_cargo_container_type" sequence="40"/>
+    <menuitem id="menu_cargo_shipping_line" name="Shipping Lines" parent="menu_cargo_configuration"
+              action="action_cargo_shipping_line" sequence="50"/>
+    <menuitem id="menu_cargo_commodity" name="Commodities" parent="menu_cargo_configuration"
+              action="action_cargo_commodity" sequence="60"/>
+    <menuitem id="menu_cargo_cost_type" name="Cost Types" parent="menu_cargo_configuration"
+              action="action_cargo_cost_type" sequence="70"/>
+</odoo>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Container/Vehicle Request -->
+    <record id="view_cargo_vehicle_request_list" model="ir.ui.view">
+        <field name="name">cargo.vehicle.request.list</field>
+        <field name="model">cargo.vehicle.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="booking_order_id"/>
+                <field name="request_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_vehicle_request_form" model="ir.ui.view">
+        <field name="name">cargo.vehicle.request.form</field>
+        <field name="model">cargo.vehicle.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state == 'cancelled'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="booking_order_id"/>
+                            <field name="request_date"/>
+                            <field name="cargo_type"/>
+                        </group>
+                        <group>
+                            <field name="yard_location_id"/>
+                            <field name="amended_from_id" readonly="1"/>
+                            <field name="cross_stuff_performance_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="qty"/>
+                            <field name="size"/>
+                            <field name="container_type_id"/>
+                            <field name="last_free_date"/>
+                            <field name="pickup_location_id"/>
+                            <field name="empty_return_location_id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_vehicle_request" model="ir.actions.act_window">
+        <field name="name">Container/Vehicle Requests</field>
+        <field name="res_model">cargo.vehicle.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Perform Middle Mile (Train) -->
+    <record id="view_cargo_perform_middle_mile_list" model="ir.ui.view">
+        <field name="name">cargo.perform.middle.mile.list</field>
+        <field name="model">cargo.perform.middle.mile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="rail_number"/>
+                <field name="movement_type"/>
+                <field name="status"/>
+                <field name="departure_location_id"/>
+                <field name="arrival_location_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_perform_middle_mile_form" model="ir.ui.view">
+        <field name="name">cargo.perform.middle.mile.form</field>
+        <field name="model">cargo.perform.middle.mile</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_fetch_wagons_from_train" string="Fetch Wagons" type="object"/>
+                    <button name="action_depart_all" string="Depart All" type="object"
+                            invisible="status != 'loaded'"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="rail_number"/>
+                            <field name="movement_type"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="departure_location_id"/>
+                            <field name="expected_departure_time"/>
+                            <field name="arrival_location_id"/>
+                            <field name="expected_arrival_time"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Formation">
+                            <field name="wagon_line_ids">
+                                <list editable="bottom">
+                                    <field name="wagon_id"/>
+                                    <field name="wagon_type_id"/>
+                                    <field name="loaded"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Loading / Departure">
+                            <group>
+                                <field name="loading_time"/>
+                                <field name="loading_end_time"/>
+                                <field name="loco_number"/>
+                                <field name="break_number"/>
+                                <field name="departure_time"/>
+                            </group>
+                            <field name="loading_line_ids">
+                                <list editable="bottom">
+                                    <field name="job_label"/>
+                                    <field name="container_id"/>
+                                    <field name="wagon_id"/>
+                                    <field name="loaded"/>
+                                    <field name="departed"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Arrival">
+                            <group>
+                                <field name="actual_arrival_datetime"/>
+                                <field name="offloading_start_time"/>
+                                <field name="offloading_end_time"/>
+                            </group>
+                            <field name="arrival_line_ids">
+                                <list editable="bottom">
+                                    <field name="job_label"/>
+                                    <field name="container_id"/>
+                                    <field name="wagon_id"/>
+                                    <field name="received"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Expenses">
+                            <field name="expense_line_ids">
+                                <list editable="bottom">
+                                    <field name="cost_type_id"/>
+                                    <field name="supplier_id"/>
+                                    <field name="amount"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_perform_middle_mile" model="ir.actions.act_window">
+        <field name="name">Trains (Perform Middle Mile)</field>
+        <field name="res_model">cargo.perform.middle.mile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Cross Stuff Performance -->
+    <record id="view_cargo_cross_stuff_performance_list" model="ir.ui.view">
+        <field name="name">cargo.cross.stuff.performance.list</field>
+        <field name="model">cargo.cross.stuff.performance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="booking_order_id"/>
+                <field name="date"/>
+                <field name="total_weight"/>
+                <field name="remaining_weight"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cargo_cross_stuff_performance_form" model="ir.ui.view">
+        <field name="name">cargo.cross.stuff.performance.form</field>
+        <field name="model">cargo.cross.stuff.performance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="booking_order_id"/>
+                            <field name="date"/>
+                            <field name="job_before_cross_stuff_id"/>
+                        </group>
+                        <group>
+                            <field name="grounded_yard_location_id" readonly="1"/>
+                            <field name="total_weight"/>
+                            <field name="remaining_weight"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Grounded Filled Containers">
+                            <field name="grounded_filled_line_ids">
+                                <list editable="bottom">
+                                    <field name="container_id"/>
+                                    <field name="weight"/>
+                                    <field name="weight_to_transfer"/>
+                                    <field name="empty_return_location_id"/>
+                                    <field name="reference_container_id"/>
+                                    <field name="fo_bags_qty"/>
+                                    <field name="bags_to_transfer"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Expenses">
+                            <field name="expense_line_ids">
+                                <list editable="bottom">
+                                    <field name="cost_type_id"/>
+                                    <field name="supplier_id"/>
+                                    <field name="amount"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_cargo_cross_stuff_performance" model="ir.actions.act_window">
+        <field name="name">Perform Cross Stuff</field>
+        <field name="res_model">cargo.cross.stuff.performance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
