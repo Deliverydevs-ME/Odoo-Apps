@@ -1,6 +1,6 @@
 {
     'name': 'Odoo DD Real Estate',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Sales/CRM',
     'summary': 'Agency/broker registry, lead routing, off-plan projects and flexible payment plans',
     'description': """
@@ -16,7 +16,9 @@ Odoo Real Estate - ERP/CRM for off-plan developers
 * Agency commission agreements, plans and vendor bills
 * Contract repository and bulk OCR / AI migration of existing contracts and licenses
     """,
-    'author': 'Usama Khan',
+    "author": "Deliverydevs",
+    "website": "https://deliverydevs.com",
+    "license": "LGPL-3",
     'depends': [
         'contacts',
         'crm',
@@ -49,6 +51,5 @@ Odoo Real Estate - ERP/CRM for off-plan developers
     ],
     'installable': True,
     'application': True,
-    'license': 'OEEL-1',
     "icon": "static/description/icon.png",
 }

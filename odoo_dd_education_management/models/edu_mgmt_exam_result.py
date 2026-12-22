@@ -42,9 +42,8 @@ class EduMgmtExamResult(models.Model):
     state = fields.Selection([('draft', 'Draft'), ('published', 'Published')], default='draft',
                              required=True, tracking=True)
 
-    _sql_constraints = [
-        ('exam_enrollment_uniq', 'unique(exam_id, enrollment_id)', 'The student already has a result for this exam.'),
-    ]
+    _exam_enrollment_uniq = models.Constraint(
+        'unique(exam_id, enrollment_id)', 'The student already has a result for this exam.')
 
     @api.depends('mark_ids.obtained', 'mark_ids.max_marks', 'mark_ids.is_entered', 'mark_ids.is_absent',
                  'mark_ids.is_pass', 'mark_ids.grade_point', 'mark_ids.credit_hours',
@@ -146,9 +145,8 @@ class EduMgmtExamMark(models.Model):
     result_state = fields.Selection(related='result_id.state')
     remarks = fields.Char()
 
-    _sql_constraints = [
-        ('result_paper_uniq', 'unique(result_id, paper_id)', 'Marks for this paper already exist for the student.'),
-    ]
+    _result_paper_uniq = models.Constraint(
+        'unique(result_id, paper_id)', 'Marks for this paper already exist for the student.')
 
     @api.depends('theory_marks', 'practical_marks', 'is_absent', 'max_marks', 'pass_marks',
                  'result_id.exam_id.grading_scale_id')

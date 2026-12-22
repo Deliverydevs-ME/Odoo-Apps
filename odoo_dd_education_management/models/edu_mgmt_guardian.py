@@ -86,6 +86,5 @@ class EduMgmtStudentGuardian(models.Model):
     phone = fields.Char(related='guardian_id.phone')
     cnic = fields.Char(related='guardian_id.cnic')
 
-    _sql_constraints = [
-        ('student_guardian_uniq', 'unique(student_id, guardian_id)', 'This guardian is already linked to the student.'),
-    ]
+    _student_guardian_uniq = models.Constraint(
+        'unique(student_id, guardian_id)', 'This guardian is already linked to the student.')
