@@ -4,6 +4,7 @@ import re
 from odoo import fields, http
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
+from odoo.http.stream import content_disposition
 
 from odoo.addons.odoo_dd_education_management.models.utils import normalize_cnic
 
@@ -18,7 +19,7 @@ class EduMgmtAdmissionWebsite(http.Controller):
         return request.env['edu.mgmt.admission.register'].sudo().search([
             ('state', '=', 'open'), ('website_published', '=', True),
             ('date_start', '<=', today), ('date_end', '>=', today),
-            ('company_id', '=', request.website.company_id.id),
+            ('company_id', '=', request.env.website.company_id.id),
         ])
 
     def _get_register(self, register_id):
@@ -147,7 +148,7 @@ class EduMgmtAdmissionWebsite(http.Controller):
             if len(data) > MAX_FILE_MB * 1024 * 1024:
                 continue
             request.env['ir.attachment'].sudo().create({
-                'name': upload.filename, 'datas': base64.b64encode(data), 'mimetype': upload.mimetype,
+                'name': upload.filename, 'raw': data, 'mimetype': upload.mimetype,
                 'res_model': application._name, 'res_id': application.id,
             })
         application.message_post(body=request.env._('Application submitted online from the website.'))
@@ -178,4 +179,4 @@ class EduMgmtAdmissionWebsite(http.Controller):
             'edu_mgmt_admission.action_report_admit_card', application.ids)
         return request.make_response(pdf, headers=[
             ('Content-Type', 'application/pdf'),
-            ('Content-Disposition', http.content_disposition(f'Admit Card {application.name}.pdf'))])
+            ('Content-Disposition', content_disposition(f'Admit Card {application.name}.pdf'))])
