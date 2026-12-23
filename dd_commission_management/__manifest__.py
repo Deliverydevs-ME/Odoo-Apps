@@ -1,6 +1,6 @@
 {
     'name': 'Sales Commission Management System',
-    'version': '18.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Human Resources/Payroll',
     'summary': 'Automated unit-based sales commission integrated with Payroll and Accounting ',
     'description': """
