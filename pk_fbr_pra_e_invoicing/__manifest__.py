@@ -11,7 +11,7 @@ Punjab Revenue Authority (PRA) IMS, for tax compliance.
 
 Ported from the ERPNext "Pak Compliance" app (fbr_e_invoicing).
 """,
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting/Localizations",
     "author": "Deliverydevs",
     "website": "https://deliverydevs.com",
