@@ -49,6 +49,6 @@ Odoo Real Estate - ERP/CRM for off-plan developers
     ],
     'installable': True,
     'application': True,
-    'license': 'OEEL-1',
+    'license': 'OPL-1', # Odoo Enterprise Edition License
     "icon": "static/description/icon.png",
 }
