@@ -28,6 +28,7 @@ Ported from the ERPNext "Cargo Management" app.
         "stock",
         "mail",
     ],
+     'images': ['static/description/banner.gif'],
     "data": [
         "security/cargo_security.xml",
         "security/ir.model.access.csv",
