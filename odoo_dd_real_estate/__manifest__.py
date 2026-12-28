@@ -18,7 +18,7 @@ Odoo Real Estate - ERP/CRM for off-plan developers
     """,
     "author": "Deliverydevs",
     "website": "https://deliverydevs.com",
-    "license": "LGPL-3",
+    'license': 'OPL-1', # Odoo Enterprise Edition License
     'depends': [
         'contacts',
         'crm',
