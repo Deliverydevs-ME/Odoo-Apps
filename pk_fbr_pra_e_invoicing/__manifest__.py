@@ -15,7 +15,7 @@ Ported from the ERPNext "Pak Compliance" app (fbr_e_invoicing).
     "category": "Accounting/Localizations",
     "author": "Deliverydevs",
     "website": "https://deliverydevs.com",
-    "license": "LGPL-3",
+    'license': 'OPL-1', # Odoo Enterprise Edition License
     "depends": [
         "account",
         "l10n_pk",
