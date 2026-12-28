@@ -21,7 +21,7 @@ Ported from the ERPNext "Cargo Management" app.
     "author": "DeliveryDevs",
     "website": "https://deliverydevs.com",
     "support": "hello@deliverydevs.com",
-    "license": "LGPL-3",
+    'license': 'OPL-1', # Odoo Enterprise Edition License
     "depends": [
         "sale_management",
         "account",
